@@ -26,7 +26,20 @@ export default [
 ];
 ```
 
-ESLint 9 or later, flat config. For TypeScript, use it alongside `typescript-eslint` as usual.
+ESLint 9 or later, flat config. JSX in `.js` files works with nothing else. ESLint
+only picks up `.js`/`.mjs`/`.cjs` by itself, so for `.jsx` say so:
+
+```js
+export default [{ files: ['**/*.{js,jsx}'], ...legible.configs.recommended }];
+```
+
+For `.ts`/`.tsx`, add it after `typescript-eslint`'s config, which brings the parser:
+
+```js
+import tseslint from 'typescript-eslint';
+
+export default [...tseslint.configs.recommended, legible.configs.recommended];
+```
 
 ## Rules
 

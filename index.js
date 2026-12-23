@@ -14,7 +14,7 @@ const rules = {
 };
 
 const plugin = {
-  meta: { name: 'eslint-plugin-legible', version: '0.1.0' },
+  meta: { name: 'eslint-plugin-legible', version: '0.1.1' },
   rules,
   configs: {},
 };
@@ -22,6 +22,8 @@ const plugin = {
 plugin.configs.recommended = {
   name: 'legible/recommended',
   plugins: { legible: plugin },
+  // React Native files are JSX, often in plain .js: parse it without asking.
+  languageOptions: { parserOptions: { ecmaFeatures: { jsx: true } } },
   rules: Object.fromEntries(Object.keys(rules).map((name) => [`legible/${name}`, 'error'])),
 };
 
