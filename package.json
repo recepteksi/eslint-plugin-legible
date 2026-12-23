@@ -1,0 +1,41 @@
+{
+  "name": "eslint-plugin-react-native-readability",
+  "version": "0.1.0",
+  "description": "ESLint rules that keep React Native text readable at every size: a minimum font size, no clipped text at large system fonts, WCAG contrast, room to scale to 200%, and touch targets a finger can hit.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js"
+  },
+  "main": "./index.js",
+  "files": [
+    "index.js",
+    "lib"
+  ],
+  "keywords": [
+    "eslint",
+    "eslintplugin",
+    "eslint-plugin",
+    "react-native",
+    "expo",
+    "accessibility",
+    "a11y",
+    "readability",
+    "font-scaling",
+    "contrast",
+    "wcag"
+  ],
+  "license": "MIT",
+  "author": "Recep Ekşi",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.js\""
+  }
+}
