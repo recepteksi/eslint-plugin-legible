@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-legible",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "ESLint rules that keep React Native text readable at every size: a minimum font size, no clipped text at large system fonts, WCAG contrast, room to scale to 200%, and touch targets a finger can hit.",
   "type": "module",
   "exports": {
