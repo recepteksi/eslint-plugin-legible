@@ -1,0 +1,45 @@
+name: Release
+
+# Stages the package on npm when a v* tag is pushed. Nothing is public until a
+# maintainer approves it on npmjs.com (or `npm stage approve <id>`) with 2FA.
+#
+# Authentication is trusted publishing (OIDC): the package's npm settings name
+# this repository and this workflow, allowed only `npm stage publish`, so no
+# token lives anywhere. Copied from Recipely-Team/live-assistant's release.yml.
+#
+# To release: bump package.json and CHANGELOG.md, commit, then
+#   git tag -a v<x.y.z> -m v<x.y.z> && git push --follow-tags
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: ./.github/workflows/test.yml
+
+  stage:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # OIDC for npm trusted publishing
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      # Staged publishing needs npm 11.15.0 or later.
+      - run: npm install -g npm@^11.15.0
+      - name: The tag must match the version
+        run: |
+          tagged="${GITHUB_REF_NAME#v}"
+          packaged="$(node -p "require('./package.json').version")"
+          [ "$tagged" = "$packaged" ] || { echo "tag $GITHUB_REF_NAME != package $packaged" >&2; exit 1; }
+      - run: npm stage publish
+      - run: echo "::notice::Staged. Approve it on npmjs.com or with npm stage approve <id>."
