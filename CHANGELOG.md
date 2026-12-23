@@ -6,13 +6,16 @@ All notable changes to this package. The format follows
 
 ## [Unreleased]
 
-### Added
-- TypeScript declarations (`index.d.ts`), so `eslint.config.ts` files get types.
+## [0.1.2] - 2026-12-23
 
 ### Changed
-- Tests are one file per rule.
+- Released from GitHub Actions through npm trusted publishing (staged, then
+  approved by the maintainer); no change to the rules.
 
 ## [0.1.1] - 2026-12-23
+
+### Added
+- TypeScript declarations (`index.d.ts`), so `eslint.config.ts` files get types.
 
 ### Fixed
 - `configs.recommended` parses JSX by itself. A plain-JavaScript React Native
@@ -20,6 +23,7 @@ All notable changes to this package. The format follows
 
 ### Changed
 - Every threshold is a named constant with its source, in `lib/defaults.js`.
+- Tests are one file per rule.
 
 ## [0.1.0] - 2026-12-23
 
@@ -28,6 +32,7 @@ All notable changes to this package. The format follows
   `text-contrast`, `min-touch-target`, and the `recommended` config.
 - `contrastRatio()` helper.
 
-[Unreleased]: https://github.com/recepteksi/eslint-plugin-legible/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/recepteksi/eslint-plugin-legible/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/recepteksi/eslint-plugin-legible/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/recepteksi/eslint-plugin-legible/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/recepteksi/eslint-plugin-legible/releases/tag/v0.1.0
