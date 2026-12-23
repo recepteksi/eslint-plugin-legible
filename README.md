@@ -1,6 +1,6 @@
-# eslint-plugin-react-native-readability
+# eslint-plugin-legible
 
-ESLint rules that keep React Native text **readable at every size**.
+ESLint rules that keep React Native text **legible at every size**.
 
 Accessibility plugins for React Native check that buttons have labels and roles.
 This one checks what happens to people who turn their system font up, see less
@@ -14,15 +14,15 @@ never guessed at, so the rules do not cry wolf.
 ## Install
 
 ```sh
-npm install --save-dev eslint-plugin-react-native-readability
+npm install --save-dev eslint-plugin-legible
 ```
 
 ```js
 // eslint.config.js
-import readability from 'eslint-plugin-react-native-readability';
+import legible from 'eslint-plugin-legible';
 
 export default [
-  readability.configs.recommended,
+  legible.configs.recommended,
 ];
 ```
 
@@ -94,7 +94,7 @@ Only opaque hex colours are judged — a translucent colour depends on what is b
 The WCAG formula the rule uses is exported, for checking a theme in a unit test:
 
 ```js
-import { contrastRatio } from 'eslint-plugin-react-native-readability';
+import { contrastRatio } from 'eslint-plugin-legible';
 
 expect(contrastRatio(theme.textMuted, theme.background)).toBeGreaterThanOrEqual(4.5);
 ```

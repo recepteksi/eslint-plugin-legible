@@ -106,6 +106,6 @@ describe('contrastRatio', () => {
 describe('recommended config', () => {
   it('turns every rule on', async () => {
     const { deepStrictEqual } = await import('node:assert');
-    deepStrictEqual(Object.keys(plugin.configs.recommended.rules).sort(), Object.keys(plugin.rules).map((r) => `react-native-readability/${r}`).sort());
+    deepStrictEqual(Object.keys(plugin.configs.recommended.rules).sort(), Object.keys(plugin.rules).map((r) => `legible/${r}`).sort());
   });
 });

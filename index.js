@@ -14,15 +14,15 @@ const rules = {
 };
 
 const plugin = {
-  meta: { name: 'eslint-plugin-react-native-readability', version: '0.1.0' },
+  meta: { name: 'eslint-plugin-legible', version: '0.1.0' },
   rules,
   configs: {},
 };
 
 plugin.configs.recommended = {
-  name: 'react-native-readability/recommended',
-  plugins: { 'react-native-readability': plugin },
-  rules: Object.fromEntries(Object.keys(rules).map((name) => [`react-native-readability/${name}`, 'error'])),
+  name: 'legible/recommended',
+  plugins: { legible: plugin },
+  rules: Object.fromEntries(Object.keys(rules).map((name) => [`legible/${name}`, 'error'])),
 };
 
 export { contrastRatio };
