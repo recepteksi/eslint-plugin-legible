@@ -25,6 +25,14 @@
     "wcag"
   ],
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/recepteksi/eslint-plugin-legible.git"
+  },
+  "homepage": "https://github.com/recepteksi/eslint-plugin-legible#readme",
+  "bugs": {
+    "url": "https://github.com/recepteksi/eslint-plugin-legible/issues"
+  },
   "author": "Recep Ekşi",
   "engines": {
     "node": ">=18.18"
